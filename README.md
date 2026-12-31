@@ -8,7 +8,7 @@ How much weather history helps predict tomorrow’s temperature? In this Brown U
 
 **The seven-day polynomial Lasso reduced test RMSE by 19.2%** compared with a linear model using seven days of temperature alone. Across 1,387 test dates, the error fell from 3.04°C to 2.45°C. The largest errors came in winter.
 
-> **Repository history** · I reorganized the [original DATA 1030 team repository](https://github.com/weijiawang2003/DATA-1030-Project) into this portfolio edition. Its Git history starts with the import, so the small number of recent commits reflects the reorganization. The original repository records the development timeline and individual contributions.
+> **Repository history** · I reorganized the [original DATA 1030 team repository](https://github.com/weijiawang2003/DATA-1030-Project) into this portfolio edition. The original repository records the development timeline and individual contributions.
 
 ## My contribution
 
