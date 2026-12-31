@@ -12,8 +12,6 @@ This Brown University team project forecasts next-day mean temperature and preci
 
 ## Key contributions
 
-Chencheng Hou developed the temperature regression experiments, analyzed the polynomial Lasso model’s predictions, and organized the final submission. The analysis used the team’s seven-day benchmark and previously selected regularization setting.
-
 | Research area | Methods | Supporting work |
 | --- | --- | --- |
 | **Time-series validation** | Compared recent weather windows, calendar features and prior-year observations across 11 weather models using chronological validation. | [Lookback study](src/regression_experiments/01_lag_days.ipynb) · [Input combinations](src/regression_experiments/02_calendar_and_history.ipynb) · [Model-specific windows](src/regression_experiments/03_model_specific_lookback.ipynb) |
