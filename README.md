@@ -4,22 +4,22 @@
 
 [Final presentation](report/Final_Presentation.pdf) · [Regression notebook](src/regression_experiments/poly_lasso/Poly_Lasso_Regression.ipynb) · [Experiment design](report/documentation/regression_experiments.md) · [Midterm report](report/Midterm_Report.pdf)
 
-How much weather history helps predict tomorrow’s temperature? In this Brown University team project, I compared different ways to represent recent weather and seasonality, then studied how a sparse nonlinear model made its predictions. The team also estimated the probability of precipitation near campus.
+This Brown University team project forecasts next-day mean temperature and precipitation probability in Providence. The temperature study examines how forecast accuracy changes with the length of the weather record and the choice of seasonal predictors.
 
-**The seven-day polynomial Lasso reduced test RMSE by 19.2%** compared with a linear model using seven days of temperature alone. Across 1,387 test dates, the error fell from 3.04°C to 2.45°C. The largest errors came in winter.
+**The seven-day polynomial Lasso reduced test RMSE by 19.2%** compared with a linear model using seven days of temperature alone. Across 1,387 test dates, the error fell from 3.04°C to 2.45°C. Winter had the highest seasonal RMSE.
 
-> **Repository history** · I reorganized the [original DATA 1030 team repository](https://github.com/weijiawang2003/DATA-1030-Project) into this portfolio edition. The original repository records the development timeline and individual contributions.
+> **Repository history** · This portfolio edition reorganizes the [original DATA 1030 team repository](https://github.com/weijiawang2003/DATA-1030-Project), which documents the development timeline and individual contributions.
 
-## My contribution
+## Key contributions
 
-I focused on the temperature regression experiments, interpretation of the polynomial Lasso model, and organization of the final submission. I built on the team’s seven-day benchmark and previously selected regularization setting.
+Chencheng Hou developed the temperature regression experiments, analyzed the polynomial Lasso model’s predictions, and organized the final submission. The analysis used the team’s seven-day benchmark and previously selected regularization setting.
 
-| Research question | What I implemented | Evidence |
+| Research area | Methods | Supporting work |
 | --- | --- | --- |
-| How much history helps? | Compared recent weather windows, calendar features and prior-year observations across 11 weather models using chronological validation. | [Lookback study](src/regression_experiments/01_lag_days.ipynb) · [Input combinations](src/regression_experiments/02_calendar_and_history.ipynb) · [Model-specific windows](src/regression_experiments/03_model_specific_lookback.ipynb) |
-| Can nonlinear effects be modeled with few terms? | Used Python, pandas, NumPy and scikit-learn to construct lagged predictors, standardize features and fit a degree-two Lasso. Checked whether excluded terms met the solver’s optimality conditions. | [Python analysis](src/regression_experiments/poly_lasso/analysis.py) · [72 retained terms](results/poly_lasso/retained_terms.csv) |
-| Which inputs matter, and when does the model struggle? | Grouped correlated predictors for permutation tests, computed SHAP contributions for individual dates and compared residuals by season. | [Grouped importance](figures/poly_lasso/07_permutation_weather_field.png) · [SHAP analysis](figures/poly_lasso/08_global_shap.png) · [Largest errors](results/poly_lasso/largest_test_errors.csv) |
-| Does the workflow transfer to a different data source? | Applied the same design to a separate 92-day Open-Meteo Forecast API sample, preserving the response and retuning on development folds. | [Forecast experiment](src/regression_experiments/forecast_poly_lasso/Poly_Lasso_Forecast_API.ipynb) · [Limitations](report/documentation/forecast_poly_lasso.md) |
+| **Time-series validation** | Compared recent weather windows, calendar features and prior-year observations across 11 weather models using chronological validation. | [Lookback study](src/regression_experiments/01_lag_days.ipynb) · [Input combinations](src/regression_experiments/02_calendar_and_history.ipynb) · [Model-specific windows](src/regression_experiments/03_model_specific_lookback.ipynb) |
+| **Sparse regression** | Used Python, pandas, NumPy and scikit-learn to construct lagged predictors, standardize features and fit a degree-two Lasso. Checked whether excluded terms met the solver’s optimality conditions. | [Python analysis](src/regression_experiments/poly_lasso/analysis.py) · [72 retained terms](results/poly_lasso/retained_terms.csv) |
+| **Model interpretation and error analysis** | Grouped correlated predictors for permutation tests, computed SHAP contributions for individual dates and compared residuals by season. | [Grouped importance](figures/poly_lasso/07_permutation_weather_field.png) · [SHAP analysis](figures/poly_lasso/08_global_shap.png) · [Largest errors](results/poly_lasso/largest_test_errors.csv) |
+| **Forecast API experiment** | Applied the same design to a separate 92-day Open-Meteo Forecast API sample, preserving the response and retuning on development folds. | [Forecast experiment](src/regression_experiments/forecast_poly_lasso/Poly_Lasso_Forecast_API.ipynb) · [Limitations](report/documentation/forecast_poly_lasso.md) |
 
 ## Results and interpretation
 
